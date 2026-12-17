@@ -1,0 +1,443 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile and preferences stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "phone": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ar"] },
+        "preferredCountryId": { "type": "string" },
+        "preferredRegionId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "SUSPENDED", "DEACTIVATED"] },
+        "notifyNewOffers": { "type": "boolean" },
+        "notifyPromotions": { "type": "boolean" },
+        "notifyFlyers": { "type": "boolean" },
+        "notifyFavStores": { "type": "boolean" },
+        "notifyExpiring": { "type": "boolean" },
+        "notifyCoupons": { "type": "boolean" },
+        "notifyAnnouncements": { "type": "boolean" },
+        "fcmToken": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "preferredLanguage", "preferredCountryId", "preferredRegionId", "status", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Verified administrator assignment controlled by Super Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN", "CONTENT_MANAGER", "COUNTRY_MANAGER", "MODERATOR"] },
+        "active": { "type": "boolean" },
+        "assignedCountries": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "RoleDefinition": {
+      "title": "RoleDefinition",
+      "description": "Role-based access control role definitions.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "permissions": { "type": "array" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["code", "nameEn", "nameAr", "permissions", "active"]
+    },
+    "Country": {
+      "title": "Country",
+      "description": "Supported country configuration and local currency.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "currencyCode": { "type": "string" },
+        "currencySymbolAr": { "type": "string" },
+        "flagEmoji": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["code", "nameEn", "nameAr", "currencyCode", "active", "sortOrder"]
+    },
+    "Region": {
+      "title": "Region",
+      "description": "City or municipality within a country.",
+      "type": "object",
+      "properties": {
+        "countryId": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["countryId", "nameEn", "nameAr", "active", "sortOrder"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category with bilingual labels and subcategories.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "subcategoriesEn": { "type": "array" },
+        "subcategoriesAr": { "type": "array" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["nameEn", "nameAr", "iconKey", "active", "sortOrder"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Retail or product brand metadata.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["nameEn", "nameAr", "active"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Retail store directory record.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "countryId": { "type": "string" },
+        "regionIds": { "type": "array" },
+        "addressEn": { "type": "string" },
+        "addressAr": { "type": "string" },
+        "phone": { "type": "string" },
+        "website": { "type": "string" },
+        "openingHours": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "popular": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameAr", "countryId", "active", "createdAt", "updatedAt"]
+    },
+    "StoreBranch": {
+      "title": "StoreBranch",
+      "description": "Physical branch of a store in a specific region.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "countryId": { "type": "string" },
+        "regionId": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "addressEn": { "type": "string" },
+        "addressAr": { "type": "string" },
+        "phone": { "type": "string" },
+        "openingHours": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["storeId", "countryId", "regionId", "nameEn", "nameAr", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Retail product record linked to category, brand, and store.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "brandName": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "storeId": { "type": "string" },
+        "countryId": { "type": "string" },
+        "imageUrls": { "type": "array" },
+        "basePrice": { "type": "number" },
+        "currency": { "type": "string" },
+        "trending": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameAr", "categoryId", "storeId", "countryId", "basePrice", "currency", "active", "createdAt", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional shopping offer with pricing, discount, validity, and approval status.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "brandName": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "storeId": { "type": "string" },
+        "storeNameEn": { "type": "string" },
+        "storeNameAr": { "type": "string" },
+        "countryId": { "type": "string" },
+        "regionIds": { "type": "array" },
+        "imageUrls": { "type": "array" },
+        "originalPrice": { "type": "number" },
+        "discountedPrice": { "type": "number" },
+        "discountPercent": { "type": "integer" },
+        "currency": { "type": "string" },
+        "externalUrl": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["DRAFT", "PENDING", "APPROVED", "PUBLISHED", "REJECTED", "EXPIRED"] },
+        "startAtMillis": { "type": "integer" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "categoryId", "storeId", "countryId", "originalPrice", "discountedPrice", "discountPercent", "currency", "published", "status", "expiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "Flyer": {
+      "title": "Flyer",
+      "description": "Digital store catalog / flyer backed by Firebase Storage PDF and page previews.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "storeId": { "type": "string" },
+        "storeNameEn": { "type": "string" },
+        "storeNameAr": { "type": "string" },
+        "countryId": { "type": "string" },
+        "regionIds": { "type": "array" },
+        "coverImageUrl": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "pageImageUrls": { "type": "array" },
+        "pageCount": { "type": "integer" },
+        "approved": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "PUBLISHED", "REJECTED", "EXPIRED"] },
+        "validUntilMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "storeId", "countryId", "coverImageUrl", "pdfUrl", "approved", "published", "status", "validUntilMillis", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promo coupon code with validity and store linkage.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "code": { "type": "string" },
+        "discountLabelEn": { "type": "string" },
+        "discountLabelAr": { "type": "string" },
+        "storeId": { "type": "string" },
+        "storeNameEn": { "type": "string" },
+        "storeNameAr": { "type": "string" },
+        "countryId": { "type": "string" },
+        "termsEn": { "type": "string" },
+        "termsAr": { "type": "string" },
+        "instructionsEn": { "type": "string" },
+        "instructionsAr": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "code", "storeId", "countryId", "approved", "published", "expiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "ShoppingList": {
+      "title": "ShoppingList",
+      "description": "User-owned shopping list synchronized across devices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "completedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "itemCount", "completedCount", "createdAt", "updatedAt"]
+    },
+    "ShoppingListItem": {
+      "title": "ShoppingListItem",
+      "description": "Line item inside a user's shopping list.",
+      "type": "object",
+      "properties": {
+        "listId": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "quantity": { "type": "string" },
+        "storeName": { "type": "string" },
+        "checked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listId", "userId", "name", "checked", "createdAt", "updatedAt"]
+    },
+    "Favourite": {
+      "title": "Favourite",
+      "description": "User favourite record for products, offers, or stores.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["OFFER", "PRODUCT", "STORE"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetId", "targetType", "title", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app and push notification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "broadcast": { "type": "boolean" },
+        "type": { "type": "string", "enum": ["NEW_OFFER", "PROMOTION", "NEW_FLYER", "FAV_STORE", "EXPIRING", "COUPON", "ANNOUNCEMENT"] },
+        "titleEn": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyAr": { "type": "string" },
+        "targetRoute": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "broadcast", "type", "titleEn", "titleAr", "bodyEn", "bodyAr", "read", "createdAt"]
+    },
+    "BusinessSubmission": {
+      "title": "BusinessSubmission",
+      "description": "Store or offer submission pending moderator review.",
+      "type": "object",
+      "properties": {
+        "submittedBy": { "type": "string" },
+        "submissionType": { "type": "string", "enum": ["STORE", "OFFER", "FLYER"] },
+        "title": { "type": "string" },
+        "countryId": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["submittedBy", "submissionType", "title", "countryId", "status", "createdAt", "updatedAt"]
+    },
+    "HomepageBanner": {
+      "title": "HomepageBanner",
+      "description": "Promotional hero banner for the homepage.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "subtitleEn": { "type": "string" },
+        "subtitleAr": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "countryId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "accentColorHex": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["titleEn", "titleAr", "countryId", "active", "sortOrder"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application settings controlled by Super Admin.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "defaultCountryId": { "type": "string" },
+        "defaultCurrency": { "type": "string" },
+        "defaultLanguage": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "announcementEn": { "type": "string" },
+        "announcementAr": { "type": "string" },
+        "faqTextEn": { "type": "string" },
+        "faqTextAr": { "type": "string" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "defaultCountryId", "defaultCurrency", "defaultLanguage", "maintenanceMode", "active", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "action", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "AnalyticsMetric": {
+      "title": "AnalyticsMetric",
+      "description": "Aggregated admin dashboard analytics snapshot.",
+      "type": "object",
+      "properties": {
+        "countryId": { "type": "string" },
+        "totalViews": { "type": "integer" },
+        "totalClicks": { "type": "integer" },
+        "totalCouponCopies": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["countryId", "totalViews", "totalClicks", "totalCouponCopies", "active", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles and preferences" },
+    "/adminUsers/{adminId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Verified administrator role records" },
+    "/roles/{roleId}": { "schema": { "$ref": "#/entities/RoleDefinition" }, "description": "Role definitions" },
+    "/countries/{countryId}": { "schema": { "$ref": "#/entities/Country" }, "description": "Supported countries" },
+    "/regions/{regionId}": { "schema": { "$ref": "#/entities/Region" }, "description": "Regions and cities" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Product categories" },
+    "/brands/{brandId}": { "schema": { "$ref": "#/entities/Brand" }, "description": "Brands" },
+    "/stores/{storeId}": { "schema": { "$ref": "#/entities/Store" }, "description": "Store directory" },
+    "/storeBranches/{branchId}": { "schema": { "$ref": "#/entities/StoreBranch" }, "description": "Store branch locations" },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Products" },
+    "/offers/{offerId}": { "schema": { "$ref": "#/entities/Offer" }, "description": "Promotional offers" },
+    "/flyers/{flyerId}": { "schema": { "$ref": "#/entities/Flyer" }, "description": "Digital PDF flyers" },
+    "/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Coupons and promo codes" },
+    "/shoppingLists/{listId}": { "schema": { "$ref": "#/entities/ShoppingList" }, "description": "Customer shopping lists" },
+    "/shoppingLists/{listId}/items/{itemId}": { "schema": { "$ref": "#/entities/ShoppingListItem" }, "description": "Shopping list line items" },
+    "/favourites/{favId}": { "schema": { "$ref": "#/entities/Favourite" }, "description": "User favourites" },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Notifications" },
+    "/businessSubmissions/{submissionId}": { "schema": { "$ref": "#/entities/BusinessSubmission" }, "description": "Store and offer submissions" },
+    "/homepageBanners/{bannerId}": { "schema": { "$ref": "#/entities/HomepageBanner" }, "description": "Homepage banners" },
+    "/appSettings/{settingId}": { "schema": { "$ref": "#/entities/AppSettings" }, "description": "Global app configuration" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Admin audit logs" },
+    "/analytics/{metricId}": { "schema": { "$ref": "#/entities/AnalyticsMetric" }, "description": "Analytics metrics" }
+  }
+}

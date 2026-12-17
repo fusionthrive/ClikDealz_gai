@@ -1,0 +1,6 @@
+{
+  "name": "ClikDealz",
+  "description": "ClikDealz shopping deals, offers, digital flyers, coupons, and store directory for Qatar and the GCC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

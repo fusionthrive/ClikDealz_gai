@@ -1,0 +1,62 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default-deny safety net
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isBootstrapSuperAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'rizwanaqlife@gmail.com';
+    }
+    function isVerifiedAdmin() {
+      return isBootstrapSuperAdmin() || (
+        isSignedIn() &&
+        request.auth.token.admin == true
+      );
+    }
+    function isValidImage() {
+      return request.resource != null &&
+             request.resource.size > 0 &&
+             request.resource.size <= 10 * 1024 * 1024 &&
+             request.resource.contentType.matches('image/(jpeg|jpg|png|webp|gif)');
+    }
+    function isValidPdf() {
+      return request.resource != null &&
+             request.resource.size > 0 &&
+             request.resource.size <= 30 * 1024 * 1024 &&
+             request.resource.contentType == 'application/pdf';
+    }
+
+    match /products/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create, update: if isVerifiedAdmin() && isValidImage();
+      allow delete: if isVerifiedAdmin();
+    }
+    match /stores/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create, update: if isVerifiedAdmin() && isValidImage();
+      allow delete: if isVerifiedAdmin();
+    }
+    match /banners/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create, update: if isVerifiedAdmin() && isValidImage();
+      allow delete: if isVerifiedAdmin();
+    }
+    match /flyers/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create, update: if isVerifiedAdmin() && (isValidPdf() || isValidImage());
+      allow delete: if isVerifiedAdmin();
+    }
+    match /avatars/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && request.auth.uid == userId && isValidImage();
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+  }
+}

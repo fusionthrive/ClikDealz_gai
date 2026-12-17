@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-clikdeal-e99476f6-fa21-41d3-ba97-3ff3f76ab2a5</string>
+    <string name="recaptcha_site_key" translatable="false">6LfpUEkuAAAAAAgC4JF8IQYq8V4ov67jFtllhD9T</string>
+</resources>
